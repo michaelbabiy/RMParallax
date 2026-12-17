@@ -24,7 +24,8 @@
 
 import UIKit
 
-struct RMItem {
-    var image: UIImage
-    var text: String
+// The window and its storyboard come from the scene configuration in Info.plist (UIApplicationSceneManifest), which
+// apps built with the iOS 27 SDK must have in order to launch.
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate {
 }

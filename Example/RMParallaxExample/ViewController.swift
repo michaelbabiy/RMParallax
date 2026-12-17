@@ -22,14 +22,37 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+import RMParallax
 import UIKit
 
-@UIApplicationMain
-
-class AppDelegate: UIResponder, UIApplicationDelegate {
-    var window: UIWindow?
-
-    private func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [NSObject: AnyObject]?) -> Bool {
+class ViewController: UIViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setupParallaxController()
+    }
+    
+    func setupParallaxController() {
+        let item1 = RMItem(image: UIImage(named: "item1")!, text: "SHARE LIGHTBOXES WITH YOUR TEAM")
+        let item2 = RMItem(image: UIImage(named: "item2")!, text: "FOLLOW WORLD CLASS PHOTOGRAPHERS")
+        let item3 = RMItem(image: UIImage(named: "item3")!, text: "EXPLORE OUR COLLECTION BY CATEGORY")
+        let items = [item1, item2, item3]
+        
+        let introducing = RMController(with: items)
+        introducing.dismiss = { [weak introducing] in
+            introducing?.willMove(toParent: nil)
+            introducing?.view.removeFromSuperview()
+            introducing?.removeFromParent()
+        }
+        
+        // Adding parallax view controller.
+        addChild(introducing)
+        introducing.view.frame = view.bounds
+        introducing.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(introducing.view)
+        introducing.didMove(toParent: self)
+    }
+    
+    override var prefersStatusBarHidden: Bool {
         return true
     }
 }
